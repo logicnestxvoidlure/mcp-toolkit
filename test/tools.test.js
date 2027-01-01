@@ -8,6 +8,16 @@ test('JSON arrays', () => assert.deepEqual(execute('json_inspect',{json:'[1,2]'}
 test('bad JSON fails', () => assert.throws(()=>execute('json_inspect',{json:'{bad'})));
 test('text counts', () => assert.deepEqual(execute('text_analyze',{text:'hello world\nagain'}),{characters:17,words:3,lines:2}));
 test('empty text', () => assert.deepEqual(execute('text_analyze',{text:''}),{characters:0,words:0,lines:0}));
+for (const [name, text, expected] of [
+  ['single emoji', '🌍', { characters: 1, words: 1, lines: 1 }],
+  ['combining accent', 'e\u0301', { characters: 2, words: 1, lines: 1 }],
+  ['CRLF line break', 'a\r\nb', { characters: 4, words: 2, lines: 2 }],
+  ['whitespace only', ' \t ', { characters: 3, words: 0, lines: 1 }],
+]) {
+  test('text_analyze: ' + name, () => {
+    assert.deepEqual(execute('text_analyze', { text }), expected);
+  });
+}
 test('URL inspection', () => assert.deepEqual(execute('url_inspect',{url:'https://example.com/a?x=1#top'}),{protocol:'https:',hostname:'example.com',port:'',path:'/a',query:{x:'1'},hash:'#top'}));
 test('non-HTTP URL rejected', () => assert.throws(()=>execute('url_inspect',{url:'file:///etc/passwd'})));
 test('unknown tool rejected', () => assert.throws(()=>execute('missing',{})));
