@@ -18,6 +18,8 @@ A small, open-source **Model Context Protocol (MCP)** server providing developer
 | `json_format` | Format JSON with `indent` from 0 (minified) to 8 (default 2) |
 | `timestamp_convert` | Convert timezone-qualified ISO 8601 strings or Unix **milliseconds** into UTC ISO and Unix seconds/milliseconds |
 
+The `characters` count in `text_analyze` measures Unicode code points. A single grapheme cluster (a character as a reader sees it) can contain several code points. For example, `🌍` counts as one, while `e` followed by a combining acute accent (U+0301) counts as two. A CRLF pair counts as two characters and one line break.
+
 ## Quick start
 
 ```bash
